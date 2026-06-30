@@ -1,0 +1,141 @@
+<div class="modal fade"
+     id="editCardModal{{ card.id }}"
+     tabindex="-1">
+
+<div class="modal-dialog modal-lg">
+
+<div class="modal-content">
+
+<form
+method="POST"
+action="{{ url_for('cards.edit_card',card_id=card.id) }}">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+
+Edit Card
+
+</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Title
+
+</label>
+
+<input
+type="text"
+name="title"
+class="form-control"
+value="{{ card.title }}"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Description
+
+</label>
+
+<textarea
+class="form-control"
+rows="5"
+name="description">{{ card.description }}</textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Due Date
+
+</label>
+
+<input
+type="date"
+class="form-control"
+name="due_date"
+value="{% if card.due_date %}{{ card.due_date.strftime('%Y-%m-%d') }}{% endif %}">
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label">
+
+Assign Member
+
+</label>
+
+<select
+class="form-select"
+name="assigned_to">
+
+<option value="">
+
+None
+
+</option>
+
+{% for user in users %}
+
+<option
+value="{{ user.id }}"
+{% if card.assigned_to==user.id %}selected{% endif %}>
+
+{{ user.username }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+type="button"
+class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Cancel
+
+</button>
+
+<button
+class="btn btn-success">
+
+Save Changes
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>

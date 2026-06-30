@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Edit Card</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input
+            type="text"
+            class="form-control"
+            name="title"
+            value="{{ card.title }}"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea
+            class="form-control"
+            name="description"
+            rows="5">{{ card.description }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Due Date</label>
+        <input
+            type="date"
+            class="form-control"
+            name="due_date"
+            value="{% if card.due_date %}{{ card.due_date.strftime('%Y-%m-%d') }}{% endif %}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Assign Member</label>
+        <select
+            class="form-select"
+            name="assigned_to">
+            <option value="">None</option>
+            {% for user in users %}
+            <option
+                value="{{ user.id }}"
+                {% if card.assigned_to == user.id %}selected{% endif %}>
+                {{ user.username }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button class="btn btn-success">Save Changes</button>
+    <a
+        href="{{ url_for('boards.board', board_id=card.list.board_id) }}"
+        class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
+
+<hr>
+
+<h4>Comments</h4>
+
+<div class="comments-section">
+    {% for comment in comments %}
+    <div class="comment-box">
+        <strong>{{ comment.author.username }}</strong>
+        <br>
+        {{ comment.text }}
+        <br>
+        <small class="text-muted">
+            {{ comment.created_at.strftime("%d %b %Y %I:%M %p") }}
+        </small>
+    </div>
+    {% else %}
+    <p class="text-muted">No comments yet.</p>
+    {% endfor %}
+</div>
+<hr>
+
+<h4>Activity</h4>
+
+<div class="activity-section">
+
+{% for activity in card.activities|sort(attribute='created_at', reverse=True) %}
+
+<div class="activity-box">
+
+<strong>{{ activity.user.username }}</strong>
+
+<br>
+
+{{ activity.action }}
+
+<br>
+
+<small class="text-muted">
+
+{{ activity.created_at.strftime("%d %b %Y %I:%M %p") }}
+
+</small>
+
+</div>
+
+{% else %}
+
+<p class="text-muted">
+
+No activity yet.
+
+</p>
+
+{% endfor %}
+
+</div>
+<hr>
+
+<form method="POST" action="{{ url_for('cards.add_comment', card_id=card.id) }}">
+    <div class="mb-3">
+        <textarea
+            class="form-control"
+            name="comment"
+            rows="3"
+            placeholder="Write a comment..."
+            required></textarea>
+    </div>
+    <button class="btn btn-primary">Post Comment</button>
+</form>
+
+{% endblock %}

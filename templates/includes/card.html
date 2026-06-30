@@ -1,0 +1,59 @@
+<div class="trello-card">
+
+    <h5>{{ card.title }}</h5>
+
+    {% if card.description %}
+        <p class="text-muted small">
+            {{ card.description }}
+        </p>
+    {% endif %}
+
+    {% if card.due_date %}
+        <div class="mb-2">
+            <span class="badge bg-warning text-dark">
+                📅 {{ card.due_date.strftime("%d %b %Y") }}
+            </span>
+        </div>
+    {% endif %}
+
+    {% if card.assigned_user %}
+        <div class="mb-2">
+            <span class="badge bg-info">
+                👤 {{ card.assigned_user.username }}
+            </span>
+        </div>
+    {% endif %}
+
+    <div class="d-flex gap-2">
+        {% if card.comments|length %}
+
+        <div class="mb-2">
+
+        <span class="badge bg-secondary">
+
+        💬 {{ card.comments|length }} Comments
+
+        </span>
+
+         </div>
+
+        {% endif %}
+        <a
+            href="{{ url_for('cards.edit_card', card_id=card.id) }}"
+            class="btn btn-primary btn-sm">
+
+            Edit
+
+        </a>
+
+        <a
+            href="{{ url_for('cards.delete_card', card_id=card.id) }}"
+            class="btn btn-sm btn-danger">
+
+            Delete
+
+        </a>
+
+    </div>
+
+</div>

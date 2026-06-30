@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+Your Boards
+
+</h2>
+
+<div class="card p-4 mb-4">
+
+<form method="POST"
+      action="{{ url_for('boards.create_board') }}">
+
+<div class="mb-3">
+
+<input
+class="form-control"
+name="title"
+placeholder="Board Title"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<textarea
+class="form-control"
+name="description"
+placeholder="Description"></textarea>
+
+</div>
+
+<div class="mb-3">
+
+<label>
+
+Choose Color
+
+</label>
+
+<input
+type="color"
+name="color"
+class="form-control form-control-color"
+value="#0079bf">
+
+</div>
+
+<button
+class="btn btn-primary">
+
+Create Board
+
+</button>
+
+</form>
+
+</div>
+
+<div class="row">
+
+{% for board in boards %}
+
+<div class="col-md-4">
+
+<div
+class="card shadow mb-4"
+style="background-color: {{ board.color }}; color: white;">
+
+<div class="card-body">
+
+<h4>
+
+{{ board.title }}
+
+</h4>
+
+<p>
+
+{{ board.description }}
+
+</p>
+
+<a
+class="btn btn-light btn-sm"
+href="{{ url_for('boards.board',board_id=board.id) }}">
+
+Open
+
+</a>
+
+<a
+class="btn btn-danger btn-sm"
+
+href="{{ url_for('boards.delete_board',board_id=board.id) }}">
+
+Delete
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

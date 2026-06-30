@@ -1,0 +1,49 @@
+<div class="trello-list">
+
+<h4>
+
+{{ list.title }}
+
+</h4>
+
+<form
+action="{{ url_for('cards.create_card',list_id=list.id) }}"
+method="POST">
+
+<div class="input-group mb-3">
+
+<input
+class="form-control"
+name="title"
+placeholder="Add card..."
+required>
+
+<button class="btn btn-primary">
+
++
+
+</button>
+
+</div>
+
+</form>
+
+<div
+class="card-list"
+data-list-id="{{ list.id }}">
+
+{% for card in list.cards %}
+
+<div
+class="sortable-card"
+data-card-id="{{ card.id }}"
+data-position="{{ loop.index0 }}">
+{% include "includes/card.html" %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>

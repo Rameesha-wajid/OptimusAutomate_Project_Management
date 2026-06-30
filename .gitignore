@@ -1,0 +1,14 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Flask
+instance/
+
+# VS Code
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
